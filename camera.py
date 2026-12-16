@@ -8,7 +8,7 @@ face_x, face_y, deadzone = 0, 0, 0 #om servologic är först, klagar inte koden
 
 model_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'detector.tflite')
 base_options = python.BaseOptions(model_asset_path=model_path)
-cap = cv.VideoCapture(0) #säger att video capture är cap för slang osv samma som calc = calculator
+cap = cv.VideoCapture(1) #säger att video capture är cap för slang osv samma som calc = calculator
 options = vision.FaceDetectorOptions(base_options=base_options) #säger vilka inställningar typ å då säger den att den vill ha från detector.tflite
 face_detek = vision.FaceDetector.create_from_options(options) #självaste detektorn
 
@@ -58,5 +58,8 @@ def camera_loop():
 
     cap.release() #när den stängs av så släpps den och kan användas vidare
     cv.destroyAllWindows() #dödar allt osv, osv, etc
+
+def cameraLock():
+    return False #TBD!!
 
 camera_loop() #temp
